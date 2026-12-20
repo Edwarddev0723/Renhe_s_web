@@ -58,6 +58,8 @@ export function localePath(lang: Lang, page = ''): string {
 
 /** The page slug (`about`, `''` …) for a pathname, independent of language. */
 export function pageSlug(pathname: string): string {
+  // Astro can prerender the homepage without the trailing slash on the base.
+  if (pathname === base.slice(0, -1)) return '';
   let rest = pathname.startsWith(base) ? pathname.slice(base.length) : pathname.replace(/^\//, '');
   rest = rest.replace(/\/$/, '');
   const [first, ...tail] = rest.split('/');
