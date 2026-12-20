@@ -70,6 +70,10 @@ const elsewhere = [
 
     <div class="footer__bottom">
       <p>© {currentYear} {profile.name[lang]} · {t('footer.copyright')}</p>
+      <span class="footer__visitors" data-visitors hidden
+        title={zh ? '依瀏覽器估算，使用本機儲存去重，由 Abacus 提供計數' : 'Estimated by browser using local storage. Count provided by Abacus.'}>
+        {zh ? '累計訪客' : 'Total visitors'} <strong></strong>{zh && ' 人'}
+      </span>
       <p class="footer__hint">
         <button type="button" data-cmdk-open class="footer__hint-btn">
           {zh ? '按' : 'Press'} <kbd data-cmdk-key>⌘K</kbd> {zh ? '快速前往' : 'to jump anywhere'}
@@ -79,6 +83,41 @@ const elsewhere = [
     </div>
   </div>
 </footer>
+
+<script>
+  const visitors = document.querySelector<HTMLElement>('[data-visitors]');
+  const key = 'renhe-visitors';
+
+  async function showVisitors(counter: HTMLElement) {
+    let action = 'get';
+    try {
+      if (!localStorage.getItem(key)) {
+        localStorage.setItem(key, '1');
+        action = 'hit';
+      }
+    } catch {
+      // Read only when the browser cannot remember a visit.
+    }
+
+    const response = await fetch(`https://abacus.jasoncameron.dev/${action}/edwarddev0723.github.io/${key}`, {
+      cache: 'no-store',
+      referrerPolicy: 'no-referrer',
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) return;
+    const { value } = await response.json();
+    if (!Number.isSafeInteger(value) || value < 1) return;
+    counter.querySelector('strong')!.textContent = value.toLocaleString(document.documentElement.lang);
+    counter.hidden = false;
+  }
+
+  if (visitors && location.hostname === 'edwarddev0723.github.io' &&
+      location.pathname.startsWith('/Renhe_s_web/')) {
+    const update = () => showVisitors(visitors);
+    const result = navigator.locks ? navigator.locks.request(key, update) : update();
+    result.catch(() => { /* Keep the counter hidden if Abacus is unavailable. */ });
+  }
+</script>
 
 <style>
   .footer {
@@ -183,11 +222,24 @@ const elsewhere = [
 
   .footer__bottom {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--space-3);
     padding-block: var(--space-6) var(--space-8);
     border-top: 1px solid var(--line);
+  }
+
+  .footer__visitors {
+    font: var(--fs-xs) var(--font-mono);
+    color: var(--fg-3);
+    white-space: nowrap;
+  }
+
+  .footer__visitors strong {
+    color: var(--accent-fg);
+    font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
   }
 
   .footer__bottom p {
