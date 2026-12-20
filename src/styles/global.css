@@ -611,6 +611,15 @@ html.theme-vt::view-transition-new(root) {
   pointer-events: none;
 }
 
+/* Keep portraits in their original colours, including on touch screens. */
+.media > img[src$="/images/avatar.jpg"] {
+  filter: none;
+}
+
+.media:has(> img[src$="/images/avatar.jpg"])::after {
+  content: none;
+}
+
 :is(a, article):hover > .media img,
 :is(a, article):hover .media img,
 .media:hover img {
