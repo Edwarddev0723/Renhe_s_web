@@ -1,5 +1,5 @@
 /* ==========================================================
-   墨 × 朱 — Ink & Vermilion
+   Cobalt
    Design system for Edward Huang 黃仁和
    ========================================================== */
 
@@ -7,22 +7,23 @@
 :root {
   color-scheme: dark;
 
-  /* Ink (dark) — default */
-  --bg: #0c0b0a;
-  --bg-elev: #131210;
-  --surface: #181614;
-  --surface-2: #211e1b;
-  --line: rgba(236, 228, 214, 0.09);
-  --line-strong: rgba(236, 228, 214, 0.2);
-  --fg: #ece6da;
-  --fg-2: #b4ac9f;
-  --fg-3: #8a8378;
-  --accent: #e5432c;
-  --accent-fg: #ff6b52;
-  --accent-soft: rgba(229, 67, 44, 0.13);
-  --accent-line: rgba(229, 67, 44, 0.42);
-  --on-accent: #fff8f0;
-  --nav-bg: rgba(12, 11, 10, 0.84);
+  /* Midnight */
+  --bg: #152039;
+  --bg-elev: #192743;
+  --surface: #20304c;
+  --surface-2: #2b3c59;
+  --line: rgba(206, 224, 255, 0.09);
+  --line-strong: rgba(206, 224, 255, 0.2);
+  --fg: #f1f6ff;
+  --fg-2: #c4d1e9;
+  --fg-3: #a5b7d5;
+  --accent: #315bd3;
+  --accent-fg: #94bdff;
+  --market-up: #ff9086;
+  --accent-soft: rgba(122, 165, 255, 0.13);
+  --accent-line: rgba(122, 165, 255, 0.42);
+  --on-accent: #ffffff;
+  --nav-bg: rgba(21, 32, 57, 0.84);
   --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.75);
   --grain-opacity: 0.07;
   --media-tint: 0.3;
@@ -73,52 +74,28 @@
   --dur: 220ms;
 }
 
-/* Paper (light) */
-[data-theme='light'] {
+/* Daylight */
+:root:not([data-theme='dark']) {
   color-scheme: light;
-  --bg: #f3eee4;
-  --bg-elev: #f8f4ec;
-  --surface: #fbf8f2;
-  --surface-2: #ebe4d6;
-  --line: rgba(28, 24, 20, 0.11);
-  --line-strong: rgba(28, 24, 20, 0.24);
-  --fg: #1a1714;
-  --fg-2: #4f4942;
-  --fg-3: #6e665c;
-  --accent: #c8361f;
-  --accent-fg: #b02e19;
-  --accent-soft: rgba(200, 54, 31, 0.09);
-  --accent-line: rgba(200, 54, 31, 0.38);
-  --nav-bg: rgba(243, 238, 228, 0.86);
-  --shadow: 0 30px 60px -32px rgba(70, 45, 20, 0.35);
-  --grain-opacity: 0.05;
+  --bg: #f7faff;
+  --bg-elev: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #e7effc;
+  --line: rgba(23, 55, 102, 0.11);
+  --line-strong: rgba(23, 55, 102, 0.24);
+  --fg: #142746;
+  --fg-2: #3f526e;
+  --fg-3: #546683;
+  --accent: #2559d5;
+  --accent-fg: #174bc2;
+  --market-up: #bd342c;
+  --accent-soft: rgba(37, 89, 213, 0.09);
+  --accent-line: rgba(37, 89, 213, 0.38);
+  --nav-bg: rgba(247, 250, 255, 0.86);
+  --shadow: 0 30px 60px -32px rgba(31, 67, 129, 0.35);
+  --grain-opacity: 0.02;
   --media-tint: 0.22;
   --media-dim: 0.97;
-}
-
-/* No-JS fallback: follow the OS until the theme script sets data-theme */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    color-scheme: light;
-    --bg: #f3eee4;
-    --bg-elev: #f8f4ec;
-    --surface: #fbf8f2;
-    --surface-2: #ebe4d6;
-    --line: rgba(28, 24, 20, 0.11);
-    --line-strong: rgba(28, 24, 20, 0.24);
-    --fg: #1a1714;
-    --fg-2: #4f4942;
-    --fg-3: #6e665c;
-    --accent: #c8361f;
-    --accent-fg: #b02e19;
-    --accent-soft: rgba(200, 54, 31, 0.09);
-    --accent-line: rgba(200, 54, 31, 0.38);
-    --nav-bg: rgba(243, 238, 228, 0.86);
-    --shadow: 0 30px 60px -32px rgba(70, 45, 20, 0.35);
-    --grain-opacity: 0.05;
-    --media-tint: 0.22;
-    --media-dim: 0.97;
-  }
 }
 
 /* ---------- Reset ---------- */

@@ -71,8 +71,7 @@ const websiteJsonLd = JSON.stringify({
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
   <meta name="author" content="Edward Huang" />
-  <meta name="theme-color" content="#0c0b0a" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#f7faff" />
 
   <!-- Theme before first paint, so ink never flashes as paper (or vice versa) -->
   <script is:inline>
@@ -81,9 +80,10 @@ const websiteJsonLd = JSON.stringify({
       var theme = null;
       try { theme = localStorage.getItem('theme'); } catch (e) {}
       if (theme !== 'light' && theme !== 'dark') {
-        theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        theme = 'light';
       }
       d.setAttribute('data-theme', theme);
+      if (theme === 'dark') document.querySelector('meta[name=theme-color]').content = '#152039';
       d.classList.add('js');
       // If the site script never runs, don't leave scroll-revealed content invisible.
       setTimeout(function () {

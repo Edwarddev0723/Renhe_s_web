@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ResearchLab from '../components/ResearchLab.astro';
 import Hero from '../components/Hero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import RunLog from '../components/RunLog.astro';
@@ -42,6 +43,7 @@ const sizes = ['lg', 'md', 'md', 'lg'] as const;
 
 <Layout title={t('site.title')} description={t('site.description')} lang={lang}>
   <Hero lang={lang} />
+  <ResearchLab lang={lang} />
 
   <!-- 01 · About -->
   <section class="section" id="about" aria-labelledby="about-title">

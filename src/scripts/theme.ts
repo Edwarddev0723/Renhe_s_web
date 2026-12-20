@@ -6,6 +6,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function applyTheme(theme: Theme) {
   root.setAttribute('data-theme', theme);
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#152039' : '#f7faff');
   try {
     localStorage.setItem('theme', theme);
   } catch {
